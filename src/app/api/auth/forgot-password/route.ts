@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { SITE_URL, normalizarSiteUrl } from "@/lib/site-url";
+import { SITE_URL } from "@/lib/site-url";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { verifyRecaptcha } from "@/lib/recaptcha";
@@ -60,9 +60,9 @@ export async function POST(req: Request) {
     // Construimos el enlace con el origen real de la petición (respeta el dominio actual);
     // si no estuviera disponible, el host canónico. En ambos casos normalizado a www,
     // porque el ápex responde con un 308 y el enlace de un correo no debe rebotar.
-    const cabecera = req.headers.get("origin");
-    const origin = cabecera ? normalizarSiteUrl(cabecera) : SITE_URL;
-    const resetUrl = `${origin}/restablecer/${token}`;
+    // Seguridad: el enlace SIEMPRE con el dominio propio. Nunca con la cabecera Origin, que la
+    // pone quien hace la petición: con ella un atacante recibía en su web el token de la víctima.
+    const resetUrl = `${SITE_URL}/restablecer/${token}`;
 
     await sendPasswordResetEmail(user.email, resetUrl);
   }
