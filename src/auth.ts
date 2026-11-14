@@ -6,6 +6,7 @@ import { cookies } from "next/headers";
 import { z } from "zod";
 import type { Role } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import { accesoBloqueado, apuntarFallo, borrarFallos, ipDe } from "@/lib/limite-intentos";
 import { authConfig } from "@/auth.config";
 import { verifyRecaptcha } from "@/lib/recaptcha";
 
@@ -38,9 +39,13 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     }),
     Credentials({
       credentials: { email: {}, password: {}, recaptchaToken: {} },
-      async authorize(creds) {
+      async authorize(creds, request) {
         const parsed = credsSchema.safeParse(creds);
         if (!parsed.success) return null;
+
+        // Seguridad: límite de intentos por email e IP (compartido entre instancias, en la base).
+        const ip = ipDe(request);
+        if (await accesoBloqueado(parsed.data.email, ip)) return null;
 
         // Anti-bot: reCAPTCHA v3. Si no está configurado, no bloquea.
         const rc = await verifyRecaptcha(parsed.data.recaptchaToken, "login");
@@ -49,14 +54,24 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         const user = await prisma.user.findUnique({
           where: { email: parsed.data.email.toLowerCase() },
         });
-        if (!user) return null;
+        if (!user) {
+          await apuntarFallo(parsed.data.email, ip);
+          return null;
+        }
 
         // Cuentas creadas solo con Google no tienen contraseña: no pueden
         // entrar por el formulario clásico.
-        if (!user.passwordHash) return null;
+        if (!user.passwordHash) {
+          await apuntarFallo(parsed.data.email, ip);
+          return null;
+        }
 
         const ok = await bcrypt.compare(parsed.data.password, user.passwordHash);
-        if (!ok) return null;
+        if (!ok) {
+          await apuntarFallo(parsed.data.email, ip);
+          return null;
+        }
+        await borrarFallos(parsed.data.email);
 
         return {
           id: user.id,
