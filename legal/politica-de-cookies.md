@@ -55,4 +55,4 @@ El tratamiento de los datos personales que puedan recabarse mediante cookies se 
 
 ---
 
-**Responsable:** Dependalium Global Services, S.L. · NIF B26786962 · Bailèn de les Espenyes, 6, 1.º, 08301 Mataró (Barcelona) · info@dependalium.com
+**Responsable:** Dependalium Global Services, S.L. · NIF B26786962 · Baixada de les Espenyes, 6, 1.º, 08301 Mataró (Barcelona) · info@dependalium.com

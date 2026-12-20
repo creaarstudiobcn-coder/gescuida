@@ -50,10 +50,23 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+// Quién es la empresa, para buscadores y asistentes de IA. Solo datos que la web ya publica.
+const EMPRESA = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': 'https://www.gescuida.es/#empresa',
+  name: 'GesCuida',
+  url: 'https://www.gescuida.es/',
+  legalName: 'Dependalium Global Services, S.L.',
+  areaServed: 'Mataró y el Maresme',
+  sameAs: ['https://www.instagram.com/gescuida/'],
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es" className={jakarta.variable}>
       <body className="min-h-dvh">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(EMPRESA) }} />
         {children}
         {/* Footer global, al final del layout y fuera del contenido de cada página.
             SiteFooter decide según la ruta: solo se muestra en páginas públicas y se

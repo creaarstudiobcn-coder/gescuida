@@ -11,7 +11,7 @@ Esta Política describe cómo **Dependalium Global Services, S.L.** trata los da
 
 - **Responsable:** Dependalium Global Services, S.L.
 - **NIF:** B26786962
-- **Domicilio:** Bailèn de les Espenyes, 6, 1.º, 08301 Mataró (Barcelona), España.
+- **Domicilio:** Baixada de les Espenyes, 6, 1.º, 08301 Mataró (Barcelona), España.
 - **Email:** info@dependalium.com
 - **Delegado de Protección de Datos (DPD):** no se ha designado un DPD. Para cualquier cuestión relativa a la protección de tus datos puedes dirigirte a info@dependalium.com.
 
@@ -102,4 +102,4 @@ Podremos actualizar esta Política. Publicaremos la versión vigente con su fech
 
 ---
 
-**Responsable:** Dependalium Global Services, S.L. · NIF B26786962 · Bailèn de les Espenyes, 6, 1.º, 08301 Mataró (Barcelona) · info@dependalium.com
+**Responsable:** Dependalium Global Services, S.L. · NIF B26786962 · Baixada de les Espenyes, 6, 1.º, 08301 Mataró (Barcelona) · info@dependalium.com
